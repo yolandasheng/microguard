@@ -1,1 +1,1 @@
-# microguard
+MicroGuard website is being rebuilt.
