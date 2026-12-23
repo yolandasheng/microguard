@@ -984,23 +984,7 @@ render();new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(vi
 if(reduced.matches)$('.freeze').disabled=true;reduced.addEventListener('change',()=>{$('.freeze').disabled=reduced.matches});
 })();
 ;
-const box=document.createElement('dialog');box.id='lightbox';box.setAttribute('aria-label',ui.enlarge);
-box.innerHTML='<div class="tools"><span>'+ui.zoomHint+'</span><button type="button">'+ui.dismiss+' ×</button></div><button type="button" class="enlarged" aria-pressed="false" aria-label="'+ui.enlarge+'"><span class="panel-a fe"><img alt=""></span></button>';
-document.body.append(box);
-const zoom=$('.enlarged',box),photo=$('img',zoom),firstEvidenceImage=$('.evidence-figure img')||$('.assay img');if(firstEvidenceImage)photo.src=firstEvidenceImage.src;
-function setZoom(on){zoom.classList.toggle('zoom',on);zoom.setAttribute('aria-pressed',on)}
-function target(e){const r=zoom.getBoundingClientRect();zoom.style.setProperty('--cx',clamp((e.clientX-r.left)/r.width)*100+'%');zoom.style.setProperty('--cy',clamp((e.clientY-r.top)/r.height)*100+'%')}
-let pinned=false;zoom.onpointermove=e=>{if(e.pointerType==='mouse'&&!pinned){target(e);setZoom(true)}};
-zoom.onpointerleave=e=>{if(e.pointerType==='mouse'&&!pinned)setZoom(false)};
-zoom.onclick=e=>{if(e.detail)target(e);pinned=!pinned;setZoom(pinned)};
-$('.tools button',box).onclick=()=>box.close();
-box.addEventListener('click',e=>{if(e.target===box)box.close()});
-$('.evidence-figure img').forEach(img=>{
- const btn=document.createElement('button');btn.type='button';btn.className='plate';btn.setAttribute('aria-haspopup','dialog');
- const label=document.createElement('span');label.className='plate-label';label.textContent='＋ '+ui.enlarge;
- const crop=document.createElement('span');crop.className='panel-a '+(img.src.includes('fecl3')?'fe':'bread');img.before(btn);crop.append(img);btn.append(crop,label);
- btn.onclick=()=>{photo.src=img.src;photo.alt=img.alt;photo.parentElement.className=crop.className;pinned=false;zoom.removeAttribute("style");setZoom(false);box.showModal()}
-});
+// Evidence figures are displayed inline at full size; no enlargement overlay or button is generated.
 ;
 ; // Removed the obsolete workbook-data viewer; the source data assets remain available for future use.
 
@@ -1234,4 +1218,10 @@ $('.evidence-figure img').forEach(img=>{
 #evidence .assay img{position:static;width:100%;max-width:none;height:auto;object-fit:contain;justify-self:stretch}
 #evidence .assay figure{align-content:start;gap:12px}
 
+</style>
+
+<style>
+/* Show complete evidence figures directly in the page. */
+.evidence-figure{overflow:visible!important}
+.evidence-figure img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;cursor:default!important}
 </style>
