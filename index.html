@@ -571,7 +571,7 @@ dialog::backdrop{background:#021917cb}.dialog-head,.tools{justify-content:space-
         <button type="button" role="tab" id="svc-tab-producer" aria-controls="svc-case" aria-selected="false" tabindex="-1" data-svc-case="producer">Producers</button>
         <button type="button" role="tab" id="svc-tab-retail" aria-controls="svc-case" aria-selected="false" tabindex="-1" data-svc-case="retail">Retail</button>
       </div>
-      <div id="svc-case" role="tabpanel" aria-labelledby="svc-tab-lab" tabindex="0"><span class="svc-case-number" aria-hidden="true">01</span><h3>Give unusual samples a closer look.</h3><p>For a client with several unusual lots, compare their responses and recommend which lot to investigate first.</p></div>
+      <div id="svc-case" role="tabpanel" aria-labelledby="svc-tab-lab" tabindex="0"><span class="svc-case-number" aria-hidden="true">01</span><h3>Give unusual samples a closer look.</h3><ul class="svc-case-list"><li>Handle non-standard or outsourced testing requests.</li><li>Compare cellular responses across unusual samples or batches.</li><li>Prioritize samples for confirmatory testing.</li><li>Receive a report with response levels and single-cell distributions.</li><li>Keep client relationships while arranging confirmatory testing.</li></ul></div>
     </div>
   </div>
   <ol class="svc-flow" aria-label="Pilot workflow"><li><span>01</span>Send labeled samples</li><li><span>02</span>Measure cell responses</li><li><span>03</span>Receive a sample report</li><li><span>04</span>Plan follow-up tests</li></ol>
@@ -632,30 +632,9 @@ dialog::backdrop{background:#021917cb}.dialog-head,.tools{justify-content:space-
 <div class="site-page" id="team-page">
 <section id="team" class="wrap band"><div class="sectiontop"><div><div class="kicker">Team &amp; contact</div><h2>Meet MicroGuard.</h2></div><p>Three students brought a question from a food bank into the lab and out to food businesses.</p></div>
 <div class="teamgrid">
-<article><img src="assets/yolanda.jpg" width="540" height="540" alt="Yolanda Sheng" loading="lazy"><div><h3>Yolanda Sheng</h3><b>CEO</b></div><small>YK Pao School</small><p>Yolanda's volunteering experience at a food bank inspired MicroGuard. She developed the team's scWB workflow at Shanghai Jiao Tong University's Biomedical Engineering Laboratory under scientific supervision.</p></article>
-<article><img src="assets/daniel.webp" width="540" height="540" alt="Daniel Jin" loading="lazy"><div><h3>Daniel Jin</h3><b>CFO</b></div><small>Shanghai High School International Division</small><p>Daniel helped explain our idea to testing labs and food companies.</p></article>
-<article><img src="assets/felix.jpg" width="540" height="540" alt="Felix Ge" loading="lazy"><div><h3>Felix Ge</h3><b>Sales Director</b></div><small>Wuxi Big Bridge Academy International School</small><p>Felix explored customer needs and helped shape our screening service.</p></article>
-</div>
-<div id="contact">
-  <div class="contact-heading"><h3>Get in touch</h3><p>Contact our team about research, partnerships, or a potential pilot.</p></div>
-  <div class="contact-list">
-    <div class="contact-person">
-      <strong>Yolanda Sheng</strong>
-      <p>Contact Yolanda about research or a potential pilot.</p>
-      <div class="mail"><a href="mailto:yolandasheng2009@gmail.com">yolandasheng2009@gmail.com</a></div>
-    </div>
-    
-    <div class="contact-person">
-      <strong>Daniel Jin</strong>
-      <p>Contact Daniel about financial planning and business inquiries.</p>
-      <div class="mail"><a href="mailto:XXXXXXXXEMAILXXXX">XXXXXXXXEMAILXXXX</a></div>
-    </div>
-    <div class="contact-person">
-      <strong>Felix Ge</strong>
-      <p>Contact Felix about business development and potential partnerships.</p>
-      <div class="mail"><a href="mailto:felixge091102@gmail.com">felixge091102@gmail.com</a></div>
-    </div>
-  </div>
+<article><img src="assets/yolanda.jpg" width="540" height="540" alt="Yolanda Sheng" loading="lazy"><div><h3>Yolanda Sheng</h3><b>CEO</b></div><small>YK Pao School</small><p>Yolanda's volunteering experience at a food bank inspired MicroGuard. She developed the team's scWB workflow at Shanghai Jiao Tong University's Biomedical Engineering Laboratory under scientific supervision.</p><div class="team-contact"><strong>Research &amp; pilot inquiries</strong><a href="mailto:yolandasheng2009@gmail.com">yolandasheng2009@gmail.com</a></div></article>
+<article><img src="assets/daniel.webp" width="540" height="540" alt="Daniel Jin" loading="lazy"><div><h3>Daniel Jin</h3><b>CFO</b></div><small>Shanghai High School International Division</small><p>Daniel helped explain our idea to testing labs and food companies.</p><div class="team-contact"><strong>Financial planning &amp; business inquiries</strong><a href="mailto:XXXXXXXXEMAILXXXX">XXXXXXXXEMAILXXXX</a></div></article>
+<article><img src="assets/felix.jpg" width="540" height="540" alt="Felix Ge" loading="lazy"><div><h3>Felix Ge</h3><b>Sales Director</b></div><small>Wuxi Big Bridge Academy International School</small><p>Felix explored customer needs and helped shape our screening service.</p><div class="team-contact"><strong>Business development &amp; partnerships</strong><a href="mailto:felixge091102@gmail.com">felixge091102@gmail.com</a></div></article>
 </div>
 </section>
 </div><!-- /team-page -->
@@ -1016,7 +995,7 @@ zoom.onpointerleave=e=>{if(e.pointerType==='mouse'&&!pinned)setZoom(false)};
 zoom.onclick=e=>{if(e.detail)target(e);pinned=!pinned;setZoom(pinned)};
 $('.tools button',box).onclick=()=>box.close();
 box.addEventListener('click',e=>{if(e.target===box)box.close()});
-$$('.evidence-figure img, .assay img').forEach(img=>{
+$('.evidence-figure img').forEach(img=>{
  const btn=document.createElement('button');btn.type='button';btn.className='plate';btn.setAttribute('aria-haspopup','dialog');
  const label=document.createElement('span');label.className='plate-label';label.textContent='＋ '+ui.enlarge;
  const crop=document.createElement('span');crop.className='panel-a '+(img.src.includes('fecl3')?'fe':'bread');img.before(btn);crop.append(img);btn.append(crop,label);
@@ -1031,9 +1010,27 @@ $$('.evidence-figure img, .assay img').forEach(img=>{
   if (!root) return;
 
   const cases = {
-    lab: ['Give unusual samples a closer look.', 'For a client with several unusual lots, compare their responses and recommend which lot to investigate first.'],
-    producer: ['Investigate a storage change.', 'Compare stored food with a fresh reference and review batch records.'],
-    retail: ['Review a disrupted cold chain.', 'Compare affected shipments and plan follow-up with your lab.']
+    lab: ['Give unusual samples a closer look.', [
+      'Handle non-standard or outsourced testing requests.',
+      'Compare cellular responses across unusual samples or batches.',
+      'Prioritize samples for confirmatory testing.',
+      'Receive a report with response levels and single-cell distributions.',
+      'Keep client relationships while arranging confirmatory testing.'
+    ]],
+    producer: ['Investigate ingredient and storage changes.', [
+      'Screen incoming raw materials from different suppliers.',
+      'Compare fresh reference samples with stored or potentially deteriorated batches.',
+      'Investigate unusual changes in ingredients or storage conditions.',
+      'Use multi-point sampling to compare variation within a batch.',
+      'Prioritize samples for further testing through internal QA/R&D workflows.'
+    ]],
+    retail: ['Support batch-level quality investigations.', [
+      'Compare samples from different suppliers or incoming shipments.',
+      'Investigate batches potentially affected by storage or cold-chain disruptions.',
+      'Identify samples that may need further laboratory review.',
+      'Use screening results to support batch-level quality investigations.',
+      'Integrate with existing laboratory testing and quality-control procedures.'
+    ]]
   };
   const tabs = [...root.querySelectorAll('[data-svc-case]')];
   const panel = root.querySelector('#svc-case');
@@ -1048,7 +1045,17 @@ $$('.evidence-figure img, .assay img').forEach(img=>{
       });
       panel.setAttribute('aria-labelledby', button.id);
       panel.querySelector('h3').textContent = item[0];
-      panel.querySelector('p').textContent = item[1];
+      let list = panel.querySelector('.svc-case-list');
+      if (!list) {
+        list = document.createElement('ul');
+        list.className = 'svc-case-list';
+        panel.append(list);
+      }
+      list.replaceChildren(...item[1].map(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }));
     });
   });
 
@@ -1212,3 +1219,19 @@ $$('.evidence-figure img, .assay img').forEach(img=>{
 
 
 </body></html>
+
+<style>
+
+/* Customer use-case detail lists */
+#services .svc-case-list{margin:16px 0 0;padding-left:21px;display:grid;gap:9px;color:#445f59;font-size:15px;line-height:1.5}
+#services .svc-case-list li{padding-left:3px}
+#team .teamgrid article{display:flex;flex-direction:column;align-items:flex-start}
+#team .team-contact{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);display:grid;gap:6px;width:100%;font-size:14px}
+#team .team-contact strong{font-size:13px;color:#56746a}
+#team .team-contact a{color:var(--teal);font-weight:700;overflow-wrap:anywhere}
+#team .team-contact a:hover{text-decoration:underline}
+#evidence .assay figure{min-width:0}
+#evidence .assay img{position:static;width:100%;max-width:none;height:auto;object-fit:contain;justify-self:stretch}
+#evidence .assay figure{align-content:start;gap:12px}
+
+</style>
